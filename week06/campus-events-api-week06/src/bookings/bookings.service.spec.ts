@@ -15,7 +15,7 @@ describe('BookingsService', () => {
   it('creates a booking and takes the seats in the same step', () => {
     const b = bookings.create(2, dara); // Git Workshop: 30 seats, 27 booked
     expect(b).toMatchObject({ id: 1, eventId: 2, seats: 2 });
-    expect(events.findOne(2).booked).toBe(27);
+    expect(events.findOne(2).booked).toBe(29);
   });
 
   it('refuses more seats than are left with ConflictException', () => {
