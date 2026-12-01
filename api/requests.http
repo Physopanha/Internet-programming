@@ -1,0 +1,44 @@
+@api = http://localhost:3000
+
+### 1. Create an item (expect 201)
+POST {{api}}/items
+Content-Type: application/json
+
+{
+  "title": "Black Casio Calculator",
+  "type": "found",
+  "category": "electronics",
+  "location": "Building A, Room 204",
+  "date": "2026-12-01T08:00:00.000Z",
+  "description": "Left on the front desk"
+}
+
+### 2. Invalid item (expect 400)
+POST {{api}}/items
+Content-Type: application/json
+
+{
+  "title": "Hi",
+  "type": "stolen",
+  "unknownField": 123
+}
+
+### 3. List all items (expect 200)
+GET {{api}}/items
+
+### 4. Get one item (expect 200)
+GET {{api}}/items/1
+
+### 5. Update item status (expect 200)
+PATCH {{api}}/items/1
+Content-Type: application/json
+
+{
+  "status": "claimed"
+}
+
+### 6. Delete item (expect 204)
+DELETE {{api}}/items/1
+
+### 7. Confirm deleted (expect 404)
+GET {{api}}/items/1
